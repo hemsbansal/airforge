@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Airforge</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:#05080c;color:#d9f3fb;font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;overscroll-behavior:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}#cam{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none}[data-mode=mouse] #stage{cursor:none}
+button{font:600 16px/1 inherit;font-family:inherit;color:#d9f3fb;background:rgba(14,34,46,.75);border:1px solid rgba(120,215,245,.4);border-radius:8px;padding:13px 18px;min-height:44px;cursor:pointer}button:hover{background:rgba(28,62,80,.9)}button:focus-visible{outline:3px solid #ffa632;outline-offset:2px}button:disabled{opacity:.75;cursor:default}
+#intro{position:fixed;inset:0;display:grid;align-content:safe center;justify-items:center;gap:18px;padding:24px;text-align:center;overflow:auto;background:radial-gradient(ellipse 60% 55% at center,rgba(5,8,12,.93) 45%,rgba(5,8,12,.2))}body:not([data-mode=intro]) #intro{display:none}
+h1{margin:0;font-size:clamp(46px,10vw,104px);line-height:1;font-weight:700;letter-spacing:-.035em;color:#eafbff;text-shadow:0 0 34px rgba(63,216,255,.5)}#intro p{margin:0;max-width:40ch;font-size:18px;color:#b9dbe6}#intro .small{font-size:15px;color:#93b7c4;max-width:46ch}
+#go{background:#ffa632;border-color:#ffa632;color:#1c1003;font-size:19px;padding:17px 32px}#go:hover{background:#ffba5e}#error{color:#ffb39c!important;min-height:1.5em}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#bar{position:fixed;top:14px;right:14px;display:flex;gap:8px}[data-mode=intro] #bar,[data-mode=intro] #guide{display:none}#bar button{font-size:14px;padding:10px 14px}body:not(.touch) #boom,body:not([data-mode=mouse]) #boom{display:none}
+#guide{position:fixed;left:14px;bottom:14px;margin:0;padding:14px 18px;list-style:none;display:grid;gap:7px;font-size:15px;background:rgba(5,12,18,.72);border-radius:10px;transition:opacity .5s,transform .5s;max-width:min(390px,calc(100vw - 28px))}#guide.gone{opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}#guide li{display:flex;gap:10px;color:#b9dbe6}#guide b{color:#eafbff}#guide i{flex:none;width:17px;height:17px;margin-top:3px;border-radius:50%;border:2px solid #4b7f92}#guide .done{color:#7fa3af}#guide .done b{color:#9dc0cb}#guide .done i{background:#7dffa8;border-color:#7dffa8}
+[data-mode=camera] .m,[data-mode=mouse] .c,.touch .k,body:not(.touch) .t{display:none}
+#nohands{position:fixed;left:50%;top:24%;transform:translateX(-50%);padding:12px 20px;border-radius:10px;background:rgba(5,12,18,.8);font-size:18px;text-align:center;width:max-content;max-width:88vw}
+.tag{position:fixed;left:0;top:0;opacity:0;transition:opacity .2s;pointer-events:none;font-size:14px;line-height:1.3;border-left:2px solid #7dffa8;padding-left:9px;text-shadow:0 1px 6px #000}.tag.on{opacity:1}.tag b{display:block;color:#eafbff}.tag span{color:#9ff5bd;font-variant-numeric:tabular-nums}
+@media (max-width:600px){#guide{font-size:14px;padding:10px 14px}#bar button{padding:10px;font-size:13px}}@media (max-height:480px){h1{font-size:44px}#intro{gap:10px}}
+</style></head><body data-mode="intro">
+<canvas id="stage" aria-label="Floating holograms"></canvas><video id="cam" playsinline muted></video><div id="tags"></div>
+<main id="intro"><h1>Airforge</h1><p>Grab, throw and pull apart holograms with your bare hands.</p><button id="go">Turn on camera</button><button id="mouse">Use mouse or touch instead</button><p id="error" role="alert"></p><p class="small">Your video stays on this device. It is never recorded or sent anywhere. Sit about an arm's length from the camera, in good light.</p></main>
+<div id="nohands" hidden>Hold your hands up where the camera can see them</div>
+<div id="bar"><button id="boom">Blast</button><button id="help">Moves</button><button id="mute">Sound on</button><button id="exit">Exit</button></div>
+<ul id="guide">
+<li id="s-grab"><i></i><span><b>Grab:</b> <span class="c">pinch thumb and finger on an object</span><span class="m"><span class="k">hold the mouse button on an object</span><span class="t">touch an object</span></span></span></li>
+<li id="s-throw"><i></i><span><b>Throw:</b> <span class="c">let go while moving</span><span class="m">let go while moving</span></span></li>
+<li id="s-stretch"><i></i><span><b>Pull apart:</b> <span class="c">pinch with both hands and spread them</span><span class="m"><span class="k">scroll while holding</span><span class="t">two fingers on it, then spread</span></span></span></li>
+<li id="s-blast"><i></i><span><b>Blast:</b> <span class="c">make a fist, wait, then open your hand</span><span class="m"><span class="k">hold Space, then let go</span><span class="t">press Blast</span></span></span></li>
+<li><i style="border-color:#ff5f9e"></i><span><b>Draw:</b> <span class="c">point with one finger</span><span class="m"><span class="k">hold D and move</span><span class="t">camera mode only</span></span></span></li></ul>
+<script type="text/plain" id="pk-js"><!--JS--></script><script type="text/plain" id="pk-wasm"><!--WASM--></script><script type="text/plain" id="pk-model"><!--MODEL--></script>
+<script type="module"><!--APP--></script></body></html>
